@@ -20,6 +20,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.TextFieldTableCell;
 
 /**
  *
@@ -63,6 +64,10 @@ public class FXMLDocumentController implements Initializable {
         surnameClm.setCellValueFactory(new PropertyValueFactory("surname"));
         codeClm.setCellValueFactory(new PropertyValueFactory("code"));
         
+        // Editing delle colonne
+        nameClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        surnameClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        codeClm.setCellFactory(TextFieldTableCell.forTableColumn());
     }    
 
     @FXML
@@ -89,6 +94,24 @@ public class FXMLDocumentController implements Initializable {
             Student s = studentTable.getSelectionModel().getSelectedItem();
             
             studentList.remove(s);
+    }
+
+    @FXML
+    private void updateName(TableColumn.CellEditEvent<Student, String> event) {
+        Student s = studentTable.getSelectionModel().getSelectedItem();
+        s.setName(event.getNewValue());
+    }
+
+    @FXML
+    private void updateSurname(TableColumn.CellEditEvent<Student, String> event) {
+        Student s = studentTable.getSelectionModel().getSelectedItem();
+        s.setSurname(event.getNewValue());
+    }
+
+    @FXML
+    private void updateCode(TableColumn.CellEditEvent<Student, String> event) {
+        Student s = studentTable.getSelectionModel().getSelectedItem();
+        s.setCode(event.getNewValue());
     }
     
 }
