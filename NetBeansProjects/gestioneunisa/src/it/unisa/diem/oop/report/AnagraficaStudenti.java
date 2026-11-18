@@ -6,8 +6,19 @@
 package it.unisa.diem.oop.report;
 
 import it.unisa.diem.oop.persone.Studente;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -34,6 +45,62 @@ public class AnagraficaStudenti {
         return this.anagrafica.get(matricola);
     }
     
+    public void salvaDOS(String nomefile) throws IOException {
+        FileOutputStream fos = null;
+        BufferedOutputStream bos = null;
+        DataOutputStream dos = null;
+        try {
+            fos = new FileOutputStream(nomefile);
+            bos = new BufferedOutputStream(fos);
+            dos = new DataOutputStream(bos);
+
+            dos.writeUTF(descrizione);
+            
+            for (Studente s : anagrafica.values()) {
+                dos.writeUTF(s.getNome());
+                dos.writeUTF(s.getCognome());
+                dos.writeUTF(s.getCodiceFiscale());
+                dos.writeUTF(s.getMatricola());
+                dos.writeUTF(s.getRuolo());
+                dos.writeDouble(s.getVotoMedio());
+            } 
+            
+        } catch (IOException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            dos.close();
+        }
+
+    }
+    
+    public static AnagraficaStudenti leggiDIS(String nomefile) {
+        AnagraficaStudenti a = null;
+
+        try (DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(nomefile)))) {
+            String descrizione = dis.readUTF();
+            a = new AnagraficaStudenti(descrizione);
+
+            while (true) {
+                String nome = dis.readUTF();
+                String cognome = dis.readUTF();
+                String codFiscale = dis.readUTF();
+                String matricola = dis.readUTF();
+                String ruolo = dis.readUTF();
+                double votoMedio = dis.readDouble();
+                
+                Studente s = new Studente(nome, cognome, codFiscale, matricola, votoMedio);
+                
+                a.aggiungi(s);
+            }
+        } catch (EOFException e) {
+
+        } catch (IOException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+        return a;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("Anagrafica: ");

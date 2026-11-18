@@ -6,6 +6,7 @@
 package it.unisa.diem.oop.report;
 
 import it.unisa.diem.oop.persone.Studente;
+import java.io.IOException;
 
 /**
  *
@@ -16,7 +17,7 @@ public class MainAnagrafica {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         // TODO code application logic here
         Studente s1 = new Studente("Stefano", "Gialli", "SGL001", "061270001", 28.5);
         Studente s2 = new Studente("Giulia", "Rossi", "RSS002", "061270002", 27.0);
@@ -42,6 +43,7 @@ public class MainAnagrafica {
         a.aggiungi(s9);
         a.aggiungi(s10);
         
+        /*
         System.out.println(a);
         
         Studente s = a.cerca("061270008");
@@ -51,6 +53,13 @@ public class MainAnagrafica {
         System.out.println(s);
         System.out.println("****");
         System.out.println(ss);
+        */
+        
+        // a.salvaDOS("anagrafica.bin");
+        
+        AnagraficaStudenti a1 = AnagraficaStudenti.leggiDIS("anagrafica.bin");
+        
+        System.out.println(a1);
         
     }
     
