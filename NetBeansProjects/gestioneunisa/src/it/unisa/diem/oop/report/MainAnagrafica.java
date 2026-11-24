@@ -57,9 +57,15 @@ public class MainAnagrafica {
         
         // a.salvaDOS("anagrafica.bin");
         
-        AnagraficaStudenti a1 = AnagraficaStudenti.leggiDIS("anagrafica.bin");
+        // AnagraficaStudenti a1 = AnagraficaStudenti.leggiDIS("anagrafica.bin");
         
-        System.out.println(a1);
+        // System.out.println(a1);
+        
+        System.out.println("SERIALIZZAZIONE");
+        // a.salvaOBJ("anagrafica.obj");
+        
+        AnagraficaStudenti aa = AnagraficaStudenti.leggiOBJ("anagrafica.obj");
+        System.out.println(aa);
         
     }
     

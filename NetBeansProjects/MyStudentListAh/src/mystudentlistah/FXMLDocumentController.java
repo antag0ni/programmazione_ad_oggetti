@@ -5,8 +5,26 @@
  */
 package mystudentlistah;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.EOFException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,6 +39,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.cell.TextFieldTableCell;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
 
 /**
  *
@@ -68,14 +88,111 @@ public class FXMLDocumentController implements Initializable {
         nameClm.setCellFactory(TextFieldTableCell.forTableColumn());
         surnameClm.setCellFactory(TextFieldTableCell.forTableColumn());
         codeClm.setCellFactory(TextFieldTableCell.forTableColumn());
-    }    
+                
+        BooleanBinding missingField = nameField.textProperty().isEmpty().or(surnameField.textProperty().isEmpty()).or(codeField.textProperty().isEmpty());
+        addButton.disableProperty().bind(missingField);
+        saveButton.disableProperty().bind(Bindings.isEmpty(studentList));
+        removeButton.disableProperty().bind(Bindings.isEmpty(studentList));
+    }   
+    
+    private void clearFields() {
+        nameField.clear();
+        surnameField.clear();
+        codeField.clear();
+    }
+    
+    private FileChooser myChooser() {
+        FileChooser fc = new FileChooser();
+        ExtensionFilter bin = new ExtensionFilter("File binari (*.bin)", "*.bin");
+        
+        ExtensionFilter obj = new ExtensionFilter("Oggetti serializzati (*.obj)", "*.obj");
+        
+        fc.getExtensionFilters().addAll(bin, obj);
+        
+        return fc;
+    }
 
     @FXML
     private void openFile(ActionEvent event) {
+        FileChooser fc = myChooser();
+        File f = fc.showOpenDialog(null);
+        if (f.getName().endsWith(".bin")) {
+            // lettura datastream
+            readDIS(f);
+        } else if (f.getName().endsWith(".obj")) {
+            // lettura serializzato
+            readOBJ(f);
+        }
     }
 
     @FXML
     private void saveFile(ActionEvent event) {
+        FileChooser fc = myChooser();
+        File f = fc.showSaveDialog(null);
+        
+        if (f == null) {
+            return;
+        }
+        
+        if (f.getName().endsWith(".bin")) {
+            // salvataggio datastream
+            saveDOS(f);
+        } else if (f.getName().endsWith(".obj")) {
+            // salvataggio serializzato
+            saveOBJ(f);
+        } 
+    }
+    
+    private void saveDOS(File f) {
+        try (DataOutputStream dos = new DataOutputStream( new BufferedOutputStream(new FileOutputStream(f)))) {
+            for (Student s : studentList) {
+                dos.writeUTF(s.getName());
+                dos.writeUTF(s.getSurname());
+                dos.writeUTF(s.getCode());
+            }
+        } catch (IOException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private void saveOBJ(File f) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(f)))) {
+            oos.writeObject(new ArrayList<Student>(studentList));
+        } catch (IOException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private void readDIS(File f) {
+        try (DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(f)))) {
+            studentList.clear();
+            while (true) {
+                String name = dis.readUTF();
+                String surname = dis.readUTF();
+                String code = dis.readUTF();
+                
+                Student s = new Student(name, surname, code);
+                studentList.add(s);
+            }
+        } catch (EOFException ex) {
+            // Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (IOException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private void readOBJ(File f) {
+        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(f)))) {
+            studentList.clear();
+            
+            List<Student> list = (List<Student>) ois.readObject();
+                    
+            studentList.addAll(list);
+        } catch (IOException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
     @FXML
@@ -86,7 +203,7 @@ public class FXMLDocumentController implements Initializable {
     private void addStudent(ActionEvent event) {
         studentList.add(new Student(nameField.getText(), surnameField.getText(), codeField.getText()));
         System.out.println(studentList);
-        
+        clearFields();
     }
 
     @FXML

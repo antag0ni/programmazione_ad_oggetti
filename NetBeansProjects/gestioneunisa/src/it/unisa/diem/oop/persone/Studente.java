@@ -6,12 +6,13 @@
 package it.unisa.diem.oop.persone;
 
 import it.unisa.diem.oop.persone.eccezioni.VotoNonValidoException;
+import java.io.Serializable;
 
 /**
  *
  * @author antagoni
  */
-public class Studente extends PersonaUnisa {
+public class Studente extends PersonaUnisa{
     private double votoMedio;
 
     public Studente(String nome, String cognome, String codiceFiscale, String matricola, double votoMedio) {

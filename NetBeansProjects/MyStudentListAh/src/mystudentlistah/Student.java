@@ -5,11 +5,13 @@
  */
 package mystudentlistah;
 
+import java.io.Serializable;
+
 /**
  *
  * @author antagoni
  */
-public class Student {
+public class Student implements Serializable{
     private String name;
     private String surname;
     private String code;

@@ -15,6 +15,9 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
@@ -24,7 +27,7 @@ import java.util.logging.Logger;
  *
  * @author antagoni
  */
-public class AnagraficaStudenti {
+public class AnagraficaStudenti implements Serializable{
     private String descrizione;
     private Map<String,Studente> anagrafica;
     
@@ -98,6 +101,29 @@ public class AnagraficaStudenti {
             Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
         }
 
+        return a;
+    }
+    
+    public void salvaOBJ(String nomefile) {
+        try( ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(nomefile))) ) {
+            oos.writeObject(this);
+            
+        } catch (IOException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    public static AnagraficaStudenti leggiOBJ(String nomefile) {
+        AnagraficaStudenti a = null;
+       
+        try ( ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(nomefile))) ) {
+            a = (AnagraficaStudenti) ois.readObject();
+        } catch (IOException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
         return a;
     }
 
