@@ -61,11 +61,17 @@ public class MainAnagrafica {
         
         // System.out.println(a1);
         
-        System.out.println("SERIALIZZAZIONE");
+        // System.out.println("SERIALIZZAZIONE");
         // a.salvaOBJ("anagrafica.obj");
         
-        AnagraficaStudenti aa = AnagraficaStudenti.leggiOBJ("anagrafica.obj");
-        System.out.println(aa);
+        // AnagraficaStudenti aa = AnagraficaStudenti.leggiOBJ("anagrafica.obj");
+        // System.out.println(aa);
+        
+        System.out.println("*** Stream a caratteri***");
+        a.salvaCSV();
+        // System.out.println(a.leggiCSV("IngInf.csv"));
+        
+        System.out.println(a.leggiCSVScan("IngInf.csv"));
         
     }
     

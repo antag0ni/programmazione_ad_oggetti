@@ -5,18 +5,7 @@
  */
 package mystudentlistah;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.EOFException;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -107,7 +96,9 @@ public class FXMLDocumentController implements Initializable {
         
         ExtensionFilter obj = new ExtensionFilter("Oggetti serializzati (*.obj)", "*.obj");
         
-        fc.getExtensionFilters().addAll(bin, obj);
+        ExtensionFilter csv = new ExtensionFilter("File CSV (*.csv)", "*.csv");
+        
+        fc.getExtensionFilters().addAll(bin, obj, csv);
         
         return fc;
     }
@@ -116,12 +107,19 @@ public class FXMLDocumentController implements Initializable {
     private void openFile(ActionEvent event) {
         FileChooser fc = myChooser();
         File f = fc.showOpenDialog(null);
+        
+        if (f == null) {
+            return;
+        }
+        
         if (f.getName().endsWith(".bin")) {
             // lettura datastream
             readDIS(f);
         } else if (f.getName().endsWith(".obj")) {
             // lettura serializzato
             readOBJ(f);
+        } else if (f.getName().endsWith(".csv")) {
+            readCSV(f);
         }
     }
 
@@ -133,14 +131,17 @@ public class FXMLDocumentController implements Initializable {
         if (f == null) {
             return;
         }
-        
+
         if (f.getName().endsWith(".bin")) {
             // salvataggio datastream
             saveDOS(f);
         } else if (f.getName().endsWith(".obj")) {
             // salvataggio serializzato
             saveOBJ(f);
-        } 
+        } else if (f.getName().endsWith(".csv")) {
+            // salvataggio CSV
+            saveCSV(f);
+        }
     }
     
     private void saveDOS(File f) {
@@ -192,6 +193,41 @@ public class FXMLDocumentController implements Initializable {
             Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
         } catch (ClassNotFoundException ex) {
             Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private void readCSV(File f) {
+        try (BufferedReader br = new BufferedReader(new FileReader(f))) {
+            if (br.readLine() == null) return;
+            studentList.clear();
+            String line = null;
+            while((line = br.readLine()) != null) {
+                String fields[] = line.split(";");
+                Student s = new Student(fields[0], fields[1], fields[2]);
+                studentList.add(s);
+            }
+            
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (IOException ex) {
+            Logger.getLogger(FXMLDocumentController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void saveCSV(File f) {
+        try (PrintWriter pw = new PrintWriter(new BufferedWriter(new FileWriter(f)))) {
+            pw.println("NOME;COGNOME;MATRICOLA");
+
+            for (Student s : studentList) {
+                pw.append(s.getName());
+                pw.append(';');
+                pw.append(s.getSurname());
+                pw.append(';');
+                pw.append(s.getCode());
+                pw.println();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

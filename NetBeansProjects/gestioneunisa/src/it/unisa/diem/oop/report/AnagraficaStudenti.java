@@ -6,20 +6,11 @@
 package it.unisa.diem.oop.report;
 
 import it.unisa.diem.oop.persone.Studente;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.Serializable;
+import java.io.*;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Scanner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -48,6 +39,7 @@ public class AnagraficaStudenti implements Serializable{
         return this.anagrafica.get(matricola);
     }
     
+    // BYTESTREAM
     public void salvaDOS(String nomefile) throws IOException {
         FileOutputStream fos = null;
         BufferedOutputStream bos = null;
@@ -104,6 +96,7 @@ public class AnagraficaStudenti implements Serializable{
         return a;
     }
     
+    // SERIALIZZAZIONE
     public void salvaOBJ(String nomefile) {
         try( ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(nomefile))) ) {
             oos.writeObject(this);
@@ -126,7 +119,102 @@ public class AnagraficaStudenti implements Serializable{
         
         return a;
     }
+    
+    // STREAM CARATTERI
+    public void salvaCSV() {
+        String nomefile = descrizione + ".csv";
+        
+        try ( PrintWriter pw = new PrintWriter(new BufferedWriter(new FileWriter(nomefile))) ) {
+            
+            pw.println("NOME;COGNOME;CODICEFISCALE;MATRICOLA;VOTOMEDIO");
+            
+            for (Studente s : anagrafica.values()) {
+                pw.append(s.getNome());
+                pw.append(";");
+                
+                pw.append(s.getCognome());
+                pw.append(";");
+                
+                pw.append(s.getCodiceFiscale());
+                pw.append(";");
+                
+                pw.append(s.getMatricola());
+                pw.append(";");
+                
+                //pw.println(s.getVotoMedio());
+                
+                pw.format(Locale.ITALY, "%.2f%n", s.getVotoMedio());
+            }
+            
+        } catch (IOException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
 
+    public AnagraficaStudenti leggiCSV(String nomefile) {
+        
+        String descrizione = nomefile.split("\\.")[0]; // espressione regolare \\. -> .
+        
+        AnagraficaStudenti a = new AnagraficaStudenti(descrizione);
+        
+        try ( BufferedReader br = new BufferedReader(new FileReader(nomefile)) ) {
+            
+            if (br.readLine() == null) return null;
+            
+            String linea = null;
+            
+            while ( (linea = br.readLine()) != null ) {
+                String campi[] = linea.split(";");
+                
+                Studente s = new Studente(campi[0], campi[1], campi[2], campi[3], Double.parseDouble(campi[4]));
+                
+                a.aggiungi(s);
+            }
+           
+            
+        } catch (IOException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        return a;
+    }
+    
+    public AnagraficaStudenti leggiCSVScan(String nomefile) {
+        
+        String descrizione = nomefile.split("\\.")[0];
+        
+        AnagraficaStudenti a = new AnagraficaStudenti(descrizione);
+        
+        try ( Scanner s = new Scanner(new BufferedReader(new FileReader(nomefile))) ) {
+            
+            // s.useDelimiter("[;\n]"); // ; or \n
+            s.useDelimiter("[;\r\n]+");
+            s.useLocale(Locale.ITALY);
+            
+            
+            if (s.nextLine() == null) return null;
+            
+            while(s.hasNext()) {
+                // SI DOVREBBE EFFETUARE UN CONTROLLO
+
+                String nome = s.next();
+                String cognome = s.next();
+                String codiceFiscale = s.next();
+                String matricola = s.next();
+                double votoMedio = s.nextDouble();
+                
+                Studente st = new Studente(nome, cognome, codiceFiscale, matricola, votoMedio);
+                a.aggiungi(st);
+                
+            }
+            
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(AnagraficaStudenti.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        return a;
+    }
+    
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("Anagrafica: ");
