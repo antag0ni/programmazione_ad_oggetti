@@ -5,11 +5,14 @@
  */
 package it.unisa.diem.oop.gestioneaeromobili;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  *
  * @author antagoni
  */
-public abstract class Aeromobile {
+public abstract class Aeromobile  implements Cloneable {
     private final String codice;
     private static int contatore = 0;
     private final int numeroSequenziale;
@@ -27,9 +30,20 @@ public abstract class Aeromobile {
         return numeroSequenziale;
     }
     
+    @Override 
+    public Aeromobile clone() {
+        Aeromobile copia = null;
+        try {
+            copia = (Aeromobile) super.clone();
+        } catch (CloneNotSupportedException ex) {
+            Logger.getLogger(Aeromobile.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return copia;
+    }
+    
     @Override
     public String toString() {
-        return String.format("Aeromobile n.%d - Codice = %s%n", numeroSequenziale, codice);
+        return String.format("Aeromobile n. %d - Codice = %s", numeroSequenziale, codice);
     }
 }
 

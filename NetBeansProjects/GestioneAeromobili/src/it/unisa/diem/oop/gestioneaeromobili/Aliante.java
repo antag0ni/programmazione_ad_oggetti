@@ -20,7 +20,7 @@ public class Aliante extends Aeromobile{
     
     @Override
     public String toString() {
-        return super.toString() + String.format(" - Tipo = Aliante - Efficienza= %.2f%n", efficienza);
+        return super.toString() + String.format(" - Tipo = Aliante - Efficienza = %.2f%n", efficienza);
     }
     
 }

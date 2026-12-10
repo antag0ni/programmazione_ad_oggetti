@@ -3,12 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package it.unisa.diem.oop.gestioneaeromobili;
+package it.unisa.diem.oop.librettoesamisuperati;
 
-/**
- *
- * @author antagoni
- */
-public class CodeCheckerEN {
-    
+public enum CriterioOrdinamento {
+    MATRICOLA,
+    INSEGNAMENTO
 }

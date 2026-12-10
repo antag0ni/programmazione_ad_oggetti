@@ -9,11 +9,11 @@ package it.unisa.diem.oop.gestioneaeromobili;
  *
  * @author antagoni
  */
-public class AeroAMotore extends Aeromobile {
+public class AereoAMotore extends Aeromobile {
     
     private final int numRotori;
     
-    public AeroAMotore(String codice, int numRotori) {
+    public AereoAMotore(String codice, int numRotori) {
         super(codice);
         this.numRotori = numRotori;
     }

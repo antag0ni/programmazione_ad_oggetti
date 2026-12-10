@@ -13,7 +13,11 @@ public class CodeCheckIT implements CodeChecker {
 
     @Override
     public boolean check(String codice) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        if (codice.matches("IT[a-zA-Z]{2}[0-9]{3}")) {
+            return true;
+        } else {
+            return false;
+        }
     }
     
 }
