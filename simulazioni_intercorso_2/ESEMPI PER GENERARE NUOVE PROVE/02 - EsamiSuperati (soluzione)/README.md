@@ -1,0 +1,6 @@
+Si chiede di completare le sezioni contrassegnate tenendo conto che:
+
+    la classe EsameSuperato prevede gli attributi: matricolaStudente, dataSuperamento, nomeInsegnamento, voto . Due oggetti della classe EsameSuperato sono uguali se hanno la stessa matricola e lo stesso nome insegnamento. Gli oggetti della classe EsameSuperato devono essere confrontabili; si preveda una relazione d'ordine naturale basata sul seguente criterio: a parità di matricola si ordina lessicograficamente rispetto al nome dell'insegnamento, altrimenti si ordina per matricola.
+    la classe Libretto deve incapsulare un'opportuna collezione di oggetti EsameSuperato che li mantenga ordinati rispetto al criterio di ordinamento naturale. Non sono ammessi duplicati. La classe Libretto deve esporre un metodo che consente di scrivere su file di testo CSV con campi delimitati da ";" ciascuna linea avente formato -> matricolaStudente;dataSuperamento;nomeInsegnamento;voto
+
+Completare le zone contrassegnate con il codice necessario. N.B. Non tutte le parti contrassegnate con i simboli "???" richiedono intervento.
