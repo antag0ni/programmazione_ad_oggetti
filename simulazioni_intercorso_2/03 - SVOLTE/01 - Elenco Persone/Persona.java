@@ -9,7 +9,7 @@ public class Persona {
 
     /*CODICE DA COMPLETARE*/
     
-    public Persona(String codiceFiscale, String nome, LocalDate dataDiNascita) {
+    public Persona(String nome, LocalDate dataDiNascita, String codiceFiscale) {
         /*CODICE DA COMPLETARE*/
         this.codiceFiscale = codiceFiscale;
         this.nome = nome;
@@ -40,11 +40,11 @@ public class Persona {
     public boolean equals(Object obj) {
         /*CODICE DA COMPLETARE*/
         if (obj == null) return false;
-        if (this != obj) return false;
-        if (!(obj instanceof Persona)) return true;
+        if (this == obj) return true;
+        if (!(obj instanceof Persona)) return false;
 
         Persona that = (Persona) obj;
-        return this.codiceFiscale.equalsIgnoreCase(that.getCodiceFiscale());
+        return this.codiceFiscale.equals(that.getCodiceFiscale());
     }
     
     @Override

@@ -1,5 +1,8 @@
 /* IMPORT DA COMPLETARE*/
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -28,13 +31,8 @@ public class Elenco {
     public void stampaSuFile(String nomeFile) {
         /*CODICE DA COMPLETARE*/
         try(PrintWriter pw = new PrintWriter(new BufferedWriter(new FileWriter(nomeFile)))) {
-            pw.println("NOME;CODICEFISCALE;DATADINASCITA");
             for (Persona p : elenco.values()) {
-                pw.append(p.getNome());
-                pw.append(";");
-                pw.append(p.getCodiceFiscale());
-                pw.append(";");
-                pw.println(p.getDataDiNascita());
+                pw.println(p.getNome()+";"+p.getCodiceFiscale()+";"+p.getDataDiNascita());
             }
         } catch (IOException e) {
             System.out.println(e.getMessage());
@@ -43,7 +41,16 @@ public class Elenco {
     
     public void leggiCSV(String nomeFile) {
         /*CODICE DA COMPLETARE*/
-        
+        try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
+            String l;
+            while ((l = br.readLine()) != null) {
+                System.out.println(l);
+            } 
+        } catch (FileNotFoundException ex) {
+            System.err.println(ex.getMessage());
+        } catch (IOException ex) {
+            System.err.println(ex.getMessage());
+        }
     }
 
 
