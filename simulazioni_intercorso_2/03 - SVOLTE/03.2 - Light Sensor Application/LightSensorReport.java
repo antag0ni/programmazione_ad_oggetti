@@ -30,11 +30,11 @@ public class LightSensorReport {
         measCollection = new TreeSet<>();
     }
 
-    public synchronized void addMeasure(LightSensorMeasure m) {
+    public void addMeasure(LightSensorMeasure m) {
         measCollection.add(m);
     }
 
-    public synchronized void populateReport(int n) {
+    public void populateReport(int n) {
         Random r = new Random();
         for (int i = 0; i < n; i++) {
             this.addMeasure(new LightSensorMeasure(
@@ -45,7 +45,7 @@ public class LightSensorReport {
     }
 
     @Override
-    public synchronized String toString() {
+    public String toString() {
         StringBuilder sb = new StringBuilder();
         for (LightSensorMeasure m : measCollection) {
             sb.append(m.toString());
@@ -53,7 +53,7 @@ public class LightSensorReport {
         return sb.toString();
     }
 
-    public synchronized void exportReport(String nomeFile) {
+    public void exportReport(String nomeFile) {
         try (DataOutputStream dataOutputStream = new DataOutputStream(
                 new BufferedOutputStream(new FileOutputStream(nomeFile)))) {
             dataOutputStream.writeInt(measCollection.size());

@@ -6,15 +6,13 @@ public class LightSensorMeasure implements Comparable<LightSensorMeasure> {
 
     // Attributi
     private final LocalDateTime time;
-    private final double valore;
+    private final double value;
     private final int sensorID;
 
-    
-
     // Costruttore
-    public LightSensorMeasure(LocalDateTime time, double valore, int sensorID) {
+    public LightSensorMeasure(LocalDateTime time, double value, int sensorID) {
         this.time = time;
-        this.valore = valore;
+        this.value = value;
         this.sensorID = sensorID;
     }
 
@@ -23,28 +21,27 @@ public class LightSensorMeasure implements Comparable<LightSensorMeasure> {
         return time;
     }
 
-    public double getValore() {
-        return valore;
+    public double getValue() {
+        return value;
     }
 
-    public int getID() {
+    public int getSensorID() {
         return sensorID;
     }
     
-    
     // Override dei metodi
-    @Override
-    public String toString() {
-        return String.format("Time: %s, Value (lux): %.3f, Sensor ID: %d%n", time.toString(), valore, sensorID);
+    @Override 
+    public int compareTo(LightSensorMeasure lsm) {
+        int result = ((Integer)sensorID).compareTo((Integer)lsm.getSensorID());
+        if (result == 0) {
+            return time.compareTo(lsm.getTime());
+        }
+        return result;
     }
 
     @Override
-    public int compareTo(LightSensorMeasure measure) {
-        int result = ((Integer) this.getID()).compareTo((Integer) measure.getID());
-        if (((Integer)this.getID()).equals((Integer)measure.getID())) {
-            return this.getTime().compareTo(measure.getTime());
-        }
-        return result;
+    public String toString() {
+        return String.format("Time:%s, Value(Lux): %f, Sensor ID: %d%n", time, value, sensorID);
     }
 
 }

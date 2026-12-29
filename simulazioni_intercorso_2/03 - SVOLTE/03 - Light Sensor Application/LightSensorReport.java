@@ -1,81 +1,73 @@
 // Importare ulteriori package, ove necessario
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.time.LocalDateTime;
 import java.util.Random;
+import java.util.Set;
 import java.util.TreeSet;
 
 public class LightSensorReport {
 
     //Attributi
-    private final TreeSet<LightSensorMeasure> report;
+    private final Set<LightSensorMeasure> report;
     
     //Costruttore
     public LightSensorReport() {
         report = new TreeSet<>();
     }
 
-
+    // Metodi
     public void addMeasure(LightSensorMeasure lsm) {
-
+        // completare
         report.add(lsm);
         
     }
-
-
-    // Metodi
-    @Override
-    public String toString() {
-
-        StringBuilder sb = new StringBuilder();
-        for (LightSensorMeasure lsm : report) {
-            sb.append(lsm.toString());
-        }
-        return sb.toString();
-        
-    }
-
+    
     public void exportReport(String nomefile) {
         
+        // completare
         try (DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(nomefile)))) {
+            dos.writeInt(report.size());
             for (LightSensorMeasure lsm : report) {
                 dos.writeUTF(lsm.getTime().toString());
-                dos.writeDouble(lsm.getValore());
-                dos.writeInt(lsm.getID());
+                dos.writeDouble(lsm.getValue());
+                dos.writeInt(lsm.getSensorID());
             }
+            
         } catch (IOException ex) {
-            System.out.println("!!!");
+            System.err.println(ex.getMessage());
         }
 
     }
 
     public LightSensorReport importReport(String nomefile) {
-        LightSensorReport rp = new LightSensorReport();
+        LightSensorReport newReport = new LightSensorReport();
+        // completare
         try (DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(nomefile)))) {
-            while (true) {
+            int size = dis.readInt();
+            for (int i = 0; i < size; i++) {
                 LocalDateTime time = LocalDateTime.parse(dis.readUTF());
-                double valore = dis.readDouble();
+                double value = dis.readDouble();
                 int id = dis.readInt();
-
-                LightSensorMeasure lsm = new LightSensorMeasure(time, valore, id);
-                rp.addMeasure(lsm);
+                newReport.addMeasure(new LightSensorMeasure(time, value, id));
             }
-        } catch (EOFException ex) {
- 
         } catch (IOException ex) {
-            System.out.println("!!!");
+            System.err.println(ex.getMessage());
         }
-        return rp;
+        return newReport;
     }
     
-    
+    @Override
+    public String toString() {
+
+        // completare
+        StringBuilder sb = new StringBuilder();
+        for (LightSensorMeasure lsm : report) {
+            sb.append(lsm);
+        }
+        return sb.toString();
+    }
+
     // Non modificare questo metodo per il test
     public void populateReport(int n) {
 
