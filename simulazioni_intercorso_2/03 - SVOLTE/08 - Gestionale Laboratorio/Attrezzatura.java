@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Attrezzatura {
 
     private final String codiceInventario;
@@ -24,12 +26,16 @@ public class Attrezzatura {
 
     @Override
     public int hashCode() {
-        // Completare
+        return Objects.hashCode(codiceInventario.toLowerCase());
     }
 
     @Override
     public boolean equals(Object obj) {
-        // Completare
+        if (obj == null) return false;
+        if (this == obj) return true;
+        if (!(obj instanceof Attrezzatura)) return false;
+        Attrezzatura that = (Attrezzatura) obj;
+        return this.codiceInventario.equalsIgnoreCase(that.getCodiceInventario());
     }
 
     @Override
